@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+*.pyc
+*.pyo
+*.pyd
+dist/
+build/
+*.egg-info/
+logs/
+test_logs_revision/
+pytest-cache-files-*/
+.jupyter/
+.vscode/
+*.log
+*.tsbuildinfo
+
+# Frontend dependencies and local workspace files
+frontend/loveable_source/node_modules/
+frontend/loveable_source/.workspace/
+frontend/loveable_source/vite-dev.log
+frontend/loveable_source/.git
+frontend/loveable_source/bun.lockb
+
+# Legacy frontend artifacts not used in the active app
+frontend/AccelP3-source.zip
+frontend/index.html
+frontend/app.js
+frontend/styles.css
+frontend/data/
+frontend/README.md

@@ -1,0 +1,44 @@
+[project]
+name = "ai-scientist-clinical-trial-planner"
+version = "0.1.0"
+description = "AI Scientist MVP for evidence-informed Phase 3 trial planning."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.76.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.4.0",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.0",
+    "streamlit>=1.44.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "notebook>=7.4.0",
+    "nbformat>=5.10.0",
+    "pytest>=8.3.0",
+    "ruff>=0.11.0",
+]
+
+[project.scripts]
+trial-planner = "ai_scientist_trial_planner.main:main"
+trial-planner-demo = "ai_scientist_trial_planner.demo_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_scientist_trial_planner"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

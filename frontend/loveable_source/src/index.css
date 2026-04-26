@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AccelP3 Design System
+   Calm, premium, paper-like research workspace.
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    /* Paper surfaces */
+    --background: 40 30% 97%;          /* warm off-white paper */
+    --foreground: 215 28% 17%;         /* dark slate ink */
+
+    --paper: 36 33% 96%;
+    --paper-elevated: 40 40% 98.5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    /* Muted blue accent — research, trustworthy */
+    --primary: 214 47% 35%;
+    --primary-foreground: 40 30% 97%;
+    --primary-soft: 214 40% 94%;
+
+    --secondary: 36 20% 92%;
+    --secondary-foreground: 215 28% 22%;
+
+    --muted: 36 18% 93%;
+    --muted-foreground: 215 14% 42%;
+
+    --accent: 214 35% 92%;
+    --accent-foreground: 214 47% 28%;
+
+    --ink: 215 30% 14%;
+    --ink-soft: 215 18% 35%;
+
+    --success: 152 38% 36%;
+    --success-soft: 152 35% 92%;
+    --warning: 32 70% 42%;
+    --warning-soft: 36 65% 92%;
+    --info: 214 47% 38%;
+    --info-soft: 214 40% 93%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 36 20% 86%;
+    --border-strong: 36 18% 78%;
+    --input: 36 20% 88%;
+    --ring: 214 47% 45%;
+
+    --radius: 0.625rem;
+
+    --shadow-paper: 0 1px 0 hsl(36 18% 88%), 0 1px 2px hsl(215 20% 20% / 0.04);
+    --shadow-card: 0 1px 0 hsl(36 18% 88%), 0 4px 12px -6px hsl(215 25% 20% / 0.08);
+    --shadow-soft: 0 1px 2px hsl(215 20% 20% / 0.04);
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+    background-image:
+      radial-gradient(hsl(36 18% 88% / 0.5) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: hsl(var(--ink));
+  }
+
+  /* Subtle text selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+    color: hsl(var(--ink));
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-border bg-card;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .panel-elevated {
+    @apply rounded-lg border border-border bg-card;
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel-paper {
+    @apply rounded-lg border border-border;
+    background-color: hsl(var(--paper-elevated));
+  }
+
+  .label-eyebrow {
+    @apply text-[11px] uppercase tracking-[0.14em] font-medium text-muted-foreground;
+  }
+
+  .prose-research p {
+    @apply text-[15px] leading-[1.7] text-foreground/85;
+  }
+
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent);
+  }
+}
